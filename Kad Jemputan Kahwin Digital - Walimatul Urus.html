@@ -90,12 +90,8 @@
 </head>
 <body class="bg-cream-warm text-emerald-deep font-sans antialiased overflow-x-hidden">
 
-    <!-- ==================== ELEMENT AUDIO (TUKAR PAUTAN LAGU DI SINI) ==================== -->
-    <!-- Letakkan fail 'lagu-kahwin.mp3' dalam folder yang sama dengan index.html -->
-    <audio id="bg-music" loop preload="auto">
-        <source src="lagu-kahwin.mp3" type="audio/mpeg">
-        Pelayar anda tidak menyokong elemen audio.
-    </audio>
+    <!-- ==================== ELEMENT AUDIO ==================== -->
+    <audio id="bg-music" src="lagu%20kahwin.mp3" loop preload="auto"></audio>
 
     <!-- ==================== SKRIN PEMBUKA (OPENING COVER) ==================== -->
     <div id="opening-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-songket px-4">
@@ -421,7 +417,7 @@
                 isPlaying = true;
                 updateAudioUI();
             }).catch((err) => {
-                console.log("Fail muzik tidak dijumpai atau disekat oleh pelayar:", err);
+                console.log("Ralat memainkan muzik:", err);
                 isPlaying = false;
                 updateAudioUI();
             });
@@ -433,8 +429,10 @@
                 bgMusic.pause();
                 isPlaying = false;
             } else {
-                bgMusic.play();
-                isPlaying = true;
+                bgMusic.play().then(() => {
+                    isPlaying = true;
+                    updateAudioUI();
+                }).catch((err) => console.log("Ralat memainkan muzik:", err));
             }
             updateAudioUI();
         });
