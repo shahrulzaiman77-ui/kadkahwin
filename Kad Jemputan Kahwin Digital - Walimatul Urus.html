@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walimatul Urus | Aisyah &amp; Haziq</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel Decorative, Great Vibes & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            deep: '#062c22',
+                            rich: '#0b4234',
+                            accent: '#135c49',
+                        },
+                        cream: {
+                            soft: '#fdfbf7',
+                            warm: '#f5efe6',
+                            dark: '#e6dccb',
+                        },
+                        gold: {
+                            light: '#f3e5ab',
+                            base: '#d4af37',
+                            dark: '#aa820a',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        script: ['Great Vibes', 'cursive'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .bg-songket {
+            background-color: #062c22;
+            background-image: radial-gradient(rgba(212, 175, 55, 0.12) 1px, transparent 1px),
+                              radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+        }
+
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa820a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #opening-screen {
+            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1), opacity 1s ease;
+        }
+        #opening-screen.opened {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes gold-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.6); }
+            70% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+        .playing-pulse {
+            animation: gold-pulse 2s infinite;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f5efe6; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-cream-warm text-emerald-deep font-sans antialiased overflow-x-hidden">
+
+    <!-- ==================== ELEMENT AUDIO (TUKAR PAUTAN LAGU DI SINI) ==================== -->
+    <!-- Letakkan fail 'lagu-kahwin.mp3' dalam folder yang sama dengan index.html -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="lagu-kahwin.mp3" type="audio/mpeg">
+        Pelayar anda tidak menyokong elemen audio.
+    </audio>
+
+    <!-- ==================== SKRIN PEMBUKA (OPENING COVER) ==================== -->
+    <div id="opening-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-songket px-4">
+        <div class="relative w-full max-w-md border-2 border-gold-base/60 p-2 rounded-3xl shadow-2xl">
+            <div class="relative border border-gold-base/40 rounded-2xl p-8 sm:p-10 text-center bg-emerald-deep/90 backdrop-blur-sm overflow-hidden">
+                
+                <svg class="absolute top-3 left-3 w-10 h-10 text-gold-base opacity-60" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5,95 L5,20 C5,10 10,5 20,5 L95,5" />
+                    <circle cx="22" cy="22" r="4" fill="currentColor" />
+                </svg>
+                <svg class="absolute top-3 right-3 w-10 h-10 text-gold-base opacity-60 transform rotate-90" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5,95 L5,20 C5,10 10,5 20,5 L95,5" />
+                    <circle cx="22" cy="22" r="4" fill="currentColor" />
+                </svg>
+                <svg class="absolute bottom-3 left-3 w-10 h-10 text-gold-base opacity-60 transform -rotate-90" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5,95 L5,20 C5,10 10,5 20,5 L95,5" />
+                    <circle cx="22" cy="22" r="4" fill="currentColor" />
+                </svg>
+                <svg class="absolute bottom-3 right-3 w-10 h-10 text-gold-base opacity-60 transform rotate-180" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5,95 L5,20 C5,10 10,5 20,5 L95,5" />
+                    <circle cx="22" cy="22" r="4" fill="currentColor" />
+                </svg>
+
+                <p class="font-serif text-gold-light tracking-[0.3em] text-xs uppercase mb-4">Undangan Perkahwinan</p>
+                
+                <h1 class="font-script text-5xl sm:text-6xl gold-text-gradient py-2 animate-float">
+                    Walimatul Urus
+                </h1>
+
+                <div class="my-6">
+                    <h2 class="font-serif text-2xl sm:text-3xl text-cream-soft font-semibold tracking-wider">
+                        Aisyah <span class="text-gold-base font-script text-3xl mx-1">&amp;</span> Haziq
+                    </h2>
+                    <p class="text-gold-light/80 text-sm mt-2 tracking-widest uppercase">Sabtu • 20 Februari 2027</p>
+                </div>
+
+                <div class="my-8 border-t border-b border-gold-base/30 py-3">
+                    <p class="text-cream-soft/80 text-xs uppercase tracking-widest">Kepada YBhg. / Dato' / Datin / Tuan / Puan</p>
+                    <p id="guest-name-display" class="font-serif text-gold-light text-base mt-1 font-semibold">Tetamu Kehormat</p>
+                </div>
+
+                <button id="open-card-btn" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-gold-dark via-gold-base to-gold-dark text-emerald-deep font-serif font-bold text-sm uppercase tracking-widest px-8 py-3.5 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 19v-8.93a2 2 0 01.89-1.664l7-4.666a2 2 0 012.22 0l7 4.666A2 2 0 0121 10.07V19M3 19a2 2 0 002 2h14a2 2 0 002-2M3 19l6.75-4.5M21 19l-6.75-4.5M3 10l6.75 4.5M21 10l-6.75 4.5m0 0l-1.14.76a2 2 0 01-2.22 0l-1.14-.76"></path>
+                    </svg>
+                    Buka Kad
+                </button>
+                <p class="text-gold-light/60 text-[11px] mt-4">Tekan butang untuk membuka kad &amp; memainkan muzik</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== BUTANG AUDIO TERAPUNG (FLOATING) ==================== -->
+    <button id="audio-toggle-btn" title="Main / Henti Muzik" class="hidden fixed bottom-6 right-5 z-40 w-12 h-12 rounded-full bg-emerald-deep border-2 border-gold-base text-gold-light shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all">
+        <svg id="icon-pause" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+        </svg>
+        <svg id="icon-play" class="w-5 h-5 hidden ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+        </svg>
+    </button>
+
+    <!-- ==================== KANDUNGAN UTAMA ==================== -->
+    <main class="max-w-md mx-auto bg-cream-soft shadow-2xl min-h-screen relative overflow-hidden">
+        
+        <!-- 1. BAHAGIAN HERO -->
+        <section class="relative bg-songket text-center pt-16 pb-20 px-6 rounded-b-[3rem] shadow-lg overflow-hidden">
+            <svg class="absolute -top-6 -left-6 w-32 h-32 text-gold-base opacity-20" viewBox="0 0 100 100" fill="currentColor">
+                <path d="M50 0C20 20 0 50 0 80c30-10 60-30 80-60C65 30 50 40 50 0z"/>
+            </svg>
+            <svg class="absolute -bottom-6 -right-6 w-36 h-36 text-gold-base opacity-20 transform rotate-180" viewBox="0 0 100 100" fill="currentColor">
+                <path d="M50 0C20 20 0 50 0 80c30-10 60-30 80-60C65 30 50 40 50 0z"/>
+            </svg>
+
+            <p class="font-serif text-gold-light text-xs tracking-[0.25em] uppercase mb-3">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+            <p class="text-cream-soft/80 text-xs uppercase tracking-[0.2em] mb-6">Walimatul Urus</p>
+
+            <div class="border border-gold-base/40 rounded-2xl p-6 bg-emerald-deep/60 backdrop-blur-sm relative">
+                <h1 class="font-script text-5xl gold-text-gradient leading-tight">Nur Aisyah</h1>
+                <span class="font-serif text-gold-base text-lg block my-1">&amp;</span>
+                <h1 class="font-script text-5xl gold-text-gradient leading-tight">Muhammad Haziq</h1>
+
+                <div class="mt-6 pt-4 border-t border-gold-base/30 flex justify-around text-cream-soft">
+                    <div>
+                        <p class="text-[10px] uppercase tracking-widest text-gold-light">Tarikh</p>
+                        <p class="font-serif text-sm font-semibold mt-0.5">20 Feb 2027</p>
+                    </div>
+                    <div class="w-px bg-gold-base/30"></div>
+                    <div>
+                        <p class="text-[10px] uppercase tracking-widest text-gold-light">Hari</p>
+                        <p class="font-serif text-sm font-semibold mt-0.5">Sabtu</p>
+                    </div>
+                    <div class="w-px bg-gold-base/30"></div>
+                    <div>
+                        <p class="text-[10px] uppercase tracking-widest text-gold-light">Masa</p>
+                        <p class="font-serif text-sm font-semibold mt-0.5">11:00 PG</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. BAHAGIAN UCAPAN ALUAN & IBU BAPA -->
+        <section class="px-6 py-12 text-center relative">
+            <h3 class="font-serif text-emerald-deep text-sm font-bold tracking-[0.2em] uppercase mb-4">Assalamualaikum W.B.T.</h3>
+            <p class="text-sm text-emerald-deep/80 leading-relaxed mb-8">
+                Dengan penuh rasa kesyukuran dan rendah diri, kami menjemput YBhg. Dato'/Datin/Tuan/Puan/Encik/Cik seisi keluarga untuk hadir ke majlis perkahwinan puteri kami yang dikasihi.
+            </p>
+
+            <div class="bg-cream-warm rounded-2xl p-6 border border-gold-base/30 shadow-sm space-y-5">
+                <div>
+                    <p class="text-[11px] uppercase tracking-widest text-gold-dark font-semibold mb-1">Tuan Rumah (Keluarga Pengantin Perempuan)</p>
+                    <p class="font-serif font-bold text-emerald-deep text-base">Hj. Ahmad bin Hj. Ismail</p>
+                    <p class="text-xs text-emerald-deep/60">&amp;</p>
+                    <p class="font-serif font-bold text-emerald-deep text-base">Hjh. Siti Aminah binti Yusof</p>
+                </div>
+
+                <div class="flex items-center justify-center gap-3">
+                    <span class="h-px w-10 bg-gold-base/40"></span>
+                    <svg class="w-4 h-4 text-gold-base" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span class="h-px w-10 bg-gold-base/40"></span>
+                </div>
+
+                <div>
+                    <p class="text-[11px] uppercase tracking-widest text-gold-dark font-semibold mb-1">Menjemput Keluarga Pengantin Lelaki</p>
+                    <p class="font-serif font-bold text-emerald-deep text-sm">En. Kamal bin Razak &amp; Pn. Faridah binti Omar</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. KIRAAN DETIK (COUNTDOWN) -->
+        <section class="px-6 py-8">
+            <div class="bg-emerald-deep rounded-3xl p-6 text-center shadow-xl border border-gold-base/40">
+                <p class="font-serif text-gold-light text-xs uppercase tracking-[0.2em] mb-4">Menghitung Hari Bahagia</p>
+                <div class="grid grid-cols-4 gap-2 text-cream-soft">
+                    <div class="bg-emerald-rich rounded-xl py-3 border border-gold-base/20">
+                        <span id="cd-days" class="font-serif text-2xl font-bold gold-text-gradient block">00</span>
+                        <span class="text-[10px] uppercase tracking-wider text-cream-soft/70">Hari</span>
+                    </div>
+                    <div class="bg-emerald-rich rounded-xl py-3 border border-gold-base/20">
+                        <span id="cd-hours" class="font-serif text-2xl font-bold gold-text-gradient block">00</span>
+                        <span class="text-[10px] uppercase tracking-wider text-cream-soft/70">Jam</span>
+                    </div>
+                    <div class="bg-emerald-rich rounded-xl py-3 border border-gold-base/20">
+                        <span id="cd-minutes" class="font-serif text-2xl font-bold gold-text-gradient block">00</span>
+                        <span class="text-[10px] uppercase tracking-wider text-cream-soft/70">Minit</span>
+                    </div>
+                    <div class="bg-emerald-rich rounded-xl py-3 border border-gold-base/20">
+                        <span id="cd-seconds" class="font-serif text-2xl font-bold gold-text-gradient block">00</span>
+                        <span class="text-[10px] uppercase tracking-wider text-cream-soft/70">Saat</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LOKASI & NAVIGASI -->
+        <section class="px-6 py-8 text-center">
+            <h3 class="font-serif text-emerald-deep text-lg font-bold tracking-wider mb-2">Lokasi Majlis</h3>
+            <p class="font-serif text-gold-dark font-semibold text-base">Dewan Sri Seroja, Seremban</p>
+            <p class="text-xs text-emerald-deep/75 mt-1 mb-6 leading-relaxed">
+                Jalan Dato' Bandar Tunggal, 70000 Seremban, Negeri Sembilan Darul Khusus.
+            </p>
+
+            <div class="grid grid-cols-3 gap-3">
+                <a href="https://maps.google.com/?q=Seremban+Negeri+Sembilan" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center bg-cream-warm hover:bg-cream-dark border border-gold-base/40 rounded-2xl p-3.5 transition-all active:scale-95">
+                    <svg class="w-6 h-6 text-emerald-deep mb-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    <span class="text-[11px] font-semibold text-emerald-deep">Google Maps</span>
+                </a>
+                
+                <a href="https://waze.com/ul?q=Seremban" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center bg-cream-warm hover:bg-cream-dark border border-gold-base/40 rounded-2xl p-3.5 transition-all active:scale-95">
+                    <svg class="w-6 h-6 text-emerald-deep mb-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+                    </svg>
+                    <span class="text-[11px] font-semibold text-emerald-deep">Waze</span>
+                </a>
+
+                <a href="https://wa.me/60123456789?text=Assalamualaikum%2C%20saya%20ingin%20bertanya%20mengenai%20majlis%20Aisyah%20%26%20Haziq" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center bg-emerald-deep hover:bg-emerald-rich border border-gold-base rounded-2xl p-3.5 text-gold-light transition-all active:scale-95">
+                    <svg class="w-6 h-6 mb-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                    </svg>
+                    <span class="text-[11px] font-semibold">WhatsApp</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 5. TENTATIF MAJLIS -->
+        <section class="px-6 py-8">
+            <h3 class="font-serif text-emerald-deep text-lg font-bold tracking-wider text-center mb-6">Atur Cara Majlis</h3>
+            <div class="relative border-l-2 border-gold-base/40 ml-4 space-y-6">
+                <div class="relative pl-6">
+                    <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-gold-base border-2 border-cream-soft"></span>
+                    <p class="font-serif text-xs font-bold text-gold-dark">11:00 PAGI</p>
+                    <p class="text-sm font-semibold text-emerald-deep">Kehadiran Tetamu &amp; Jamuan Makan</p>
+                </div>
+                <div class="relative pl-6">
+                    <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-gold-base border-2 border-cream-soft"></span>
+                    <p class="font-serif text-xs font-bold text-gold-dark">12:30 TENGAH HARI</p>
+                    <p class="text-sm font-semibold text-emerald-deep">Ketibaan Pengantin &amp; Paluan Kompang</p>
+                </div>
+                <div class="relative pl-6">
+                    <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-gold-base border-2 border-cream-soft"></span>
+                    <p class="font-serif text-xs font-bold text-gold-dark">1:00 PETANG</p>
+                    <p class="text-sm font-semibold text-emerald-deep">Bacaan Doa &amp; Acara Merenjis / Bersanding</p>
+                </div>
+                <div class="relative pl-6">
+                    <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-gold-base border-2 border-cream-soft"></span>
+                    <p class="font-serif text-xs font-bold text-gold-dark">4:00 PETANG</p>
+                    <p class="text-sm font-semibold text-emerald-deep">Majlis Bersurai</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. BORANG RSVP & UCAPAN DOA -->
+        <section class="px-6 py-10 bg-cream-warm border-t border-gold-base/30">
+            <h3 class="font-serif text-emerald-deep text-lg font-bold tracking-wider text-center mb-2">Pengesahan Kehadiran &amp; Ucapan</h3>
+            <p class="text-xs text-center text-emerald-deep/70 mb-6">Mohon sahkan kehadiran anda dan titipkan doa buat mempelai.</p>
+
+            <form id="rsvp-form" class="space-y-4 bg-cream-soft p-5 rounded-2xl border border-gold-base/30 shadow-sm">
+                <div>
+                    <label for="input-name" class="block text-xs font-semibold text-emerald-deep mb-1">Nama Penuh</label>
+                    <input type="text" id="input-name" required placeholder="Contoh: Ali bin Abu" class="w-full px-4 py-2.5 text-sm rounded-xl border border-gold-base/40 bg-cream-soft focus:outline-none focus:ring-2 focus:ring-gold-base">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="input-status" class="block text-xs font-semibold text-emerald-deep mb-1">Status</label>
+                        <select id="input-status" class="w-full px-3 py-2.5 text-sm rounded-xl border border-gold-base/40 bg-cream-soft focus:outline-none focus:ring-2 focus:ring-gold-base">
+                            <option value="Hadir">Hadir</option>
+                            <option value="Tidak Hadir">Tidak Hadir</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="input-pax" class="block text-xs font-semibold text-emerald-deep mb-1">Bilangan Tetamu</label>
+                        <select id="input-pax" class="w-full px-3 py-2.5 text-sm rounded-xl border border-gold-base/40 bg-cream-soft focus:outline-none focus:ring-2 focus:ring-gold-base">
+                            <option value="1">1 Orang</option>
+                            <option value="2">2 Orang</option>
+                            <option value="3">3 Orang</option>
+                            <option value="4">4 Orang</option>
+                            <option value="5">5+ Orang</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="input-wish" class="block text-xs font-semibold text-emerald-deep mb-1">Ucapan &amp; Doa</label>
+                    <textarea id="input-wish" rows="3" required placeholder="Tulis ucapan tahniah dan doa anda di sini..." class="w-full px-4 py-2.5 text-sm rounded-xl border border-gold-base/40 bg-cream-soft focus:outline-none focus:ring-2 focus:ring-gold-base resize-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-emerald-deep text-gold-light font-serif font-bold text-xs uppercase tracking-widest py-3.5 rounded-xl shadow-md hover:bg-emerald-rich transition-all active:scale-95">
+                    Hantar RSVP &amp; Ucapan
+                </button>
+            </form>
+
+            <div id="toast-msg" class="hidden mt-4 p-3 rounded-xl bg-emerald-deep text-gold-light text-xs text-center font-medium border border-gold-base">
+                Terima kasih! Kehadiran dan ucapan anda telah direkodkan.
+            </div>
+
+            <div class="mt-8">
+                <h4 class="font-serif text-emerald-deep text-sm font-bold tracking-wider mb-4 flex items-center gap-2">
+                    <span>Papan Ucapan Tetamu</span>
+                    <span id="wish-count" class="bg-gold-base/20 text-gold-dark text-[10px] px-2 py-0.5 rounded-full">2</span>
+                </h4>
+                <div id="wishes-container" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+                    <div class="bg-cream-soft p-4 rounded-xl border border-gold-base/20 shadow-sm">
+                        <div class="flex justify-between items-start mb-1">
+                            <p class="font-serif font-bold text-xs text-emerald-deep">Puan Zaiton &amp; Keluarga</p>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-deep/10 text-emerald-deep font-semibold">Hadir</span>
+                        </div>
+                        <p class="text-xs text-emerald-deep/80 leading-relaxed">"Selamat pengantin baru Aisyah dan Haziq. Semoga berkekalan hingga ke Jannah dan dikurniakan zuriat yang soleh dan solehah."</p>
+                    </div>
+                    <div class="bg-cream-soft p-4 rounded-xl border border-gold-base/20 shadow-sm">
+                        <div class="flex justify-between items-start mb-1">
+                            <p class="font-serif font-bold text-xs text-emerald-deep">Encik Farhan</p>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-deep/10 text-emerald-deep font-semibold">Hadir</span>
+                        </div>
+                        <p class="text-xs text-emerald-deep/80 leading-relaxed">"Barakallahu lakuma wa baraka alaikuma wa jama'a bainakuma fi khair. Tahniah bro Haziq!"</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. FOOTER -->
+        <footer class="bg-emerald-deep text-center py-8 px-6 text-cream-soft/70 text-xs">
+            <p class="font-script text-2xl gold-text-gradient mb-2">Aisyah &amp; Haziq</p>
+            <p>Terima kasih atas doa dan kehadiran anda.</p>
+            <p class="mt-4 text-[10px] tracking-widest text-gold-light/50 uppercase">&copy; 2027 Walimatul Urus</p>
+        </footer>
+    </main>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // 1. KAWALAN MUZIK MP3 (HTML5 AUDIO)
+        const bgMusic = document.getElementById('bg-music');
+        const openBtn = document.getElementById('open-card-btn');
+        const openingScreen = document.getElementById('opening-screen');
+        const audioToggleBtn = document.getElementById('audio-toggle-btn');
+        const iconPlay = document.getElementById('icon-play');
+        const iconPause = document.getElementById('icon-pause');
+        let isPlaying = false;
+
+        function updateAudioUI() {
+            if (isPlaying) {
+                iconPause.classList.remove('hidden');
+                iconPlay.classList.add('hidden');
+                audioToggleBtn.classList.add('playing-pulse');
+            } else {
+                iconPause.classList.add('hidden');
+                iconPlay.classList.remove('hidden');
+                audioToggleBtn.classList.remove('playing-pulse');
+            }
+        }
+
+        // Buka Kad & Mainkan Muzik
+        openBtn.addEventListener('click', () => {
+            openingScreen.classList.add('opened');
+            audioToggleBtn.classList.remove('hidden');
+            
+            bgMusic.play().then(() => {
+                isPlaying = true;
+                updateAudioUI();
+            }).catch((err) => {
+                console.log("Fail muzik tidak dijumpai atau disekat oleh pelayar:", err);
+                isPlaying = false;
+                updateAudioUI();
+            });
+        });
+
+        // Butang Play/Pause Terapung
+        audioToggleBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                isPlaying = false;
+            } else {
+                bgMusic.play();
+                isPlaying = true;
+            }
+            updateAudioUI();
+        });
+
+        // 2. KIRAAN DETIK (COUNTDOWN)
+        const weddingDate = new Date("Feb 20, 2027 11:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            if (distance < 0) {
+                document.getElementById('cd-days').innerText = "00";
+                document.getElementById('cd-hours').innerText = "00";
+                document.getElementById('cd-minutes').innerText = "00";
+                document.getElementById('cd-seconds').innerText = "00";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').innerText = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').innerText = String(hours).padStart(2, '0');
+            document.getElementById('cd-minutes').innerText = String(minutes).padStart(2, '0');
+            document.getElementById('cd-seconds').innerText = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // 3. BORANG RSVP & PAPAN UCAPAN
+        const rsvpForm = document.getElementById('rsvp-form');
+        const wishesContainer = document.getElementById('wishes-container');
+        const wishCountBadge = document.getElementById('wish-count');
+        const toastMsg = document.getElementById('toast-msg');
+
+        rsvpForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('input-name').value.trim();
+            const status = document.getElementById('input-status').value;
+            const pax = document.getElementById('input-pax').value;
+            const wish = document.getElementById('input-wish').value.trim();
+
+            if (!name || !wish) return;
+
+            const statusBadgeClass = status === 'Hadir' ? 'bg-emerald-deep/10 text-emerald-deep' : 'bg-red-100 text-red-700';
+            const statusText = status === 'Hadir' ? `Hadir (${pax})` : 'Tidak Hadir';
+
+            const card = document.createElement('div');
+            card.className = 'bg-cream-soft p-4 rounded-xl border border-gold-base/30 shadow-sm';
+            card.innerHTML = `
+                <div class="flex justify-between items-start mb-1">
+                    <p class="font-serif font-bold text-xs text-emerald-deep">${escapeHTML(name)}</p>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full ${statusBadgeClass} font-semibold">${statusText}</span>
+                </div>
+                <p class="text-xs text-emerald-deep/80 leading-relaxed">"${escapeHTML(wish)}"</p>
+            `;
+
+            wishesContainer.prepend(card);
+            wishCountBadge.innerText = wishesContainer.children.length;
+
+            rsvpForm.reset();
+            toastMsg.classList.remove('hidden');
+            setTimeout(() => { toastMsg.classList.add('hidden'); }, 4000);
+        });
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+            );
+        }
+
+        // 4. SOKONGAN NAMA TETAMU MELALUI URL (?to=Nama)
+        const urlParams = new URLSearchParams(window.location.search);
+        const guestName = urlParams.get('to');
+        if (guestName) {
+            document.getElementById('guest-name-display').innerText = guestName;
+        }
+    </script>
+</body>
+</html>
